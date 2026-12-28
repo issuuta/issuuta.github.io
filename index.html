@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이슈타 실험실</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="클로드로 어디까지 만들 수 있을까? 이슈타 실험실에서 직접 만든 무료 앱을 하나씩 공개합니다.">
+<meta name="theme-color" content="#FEFEFE">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://issuuta.github.io/">
+<meta property="og:title" content="이슈타 실험실">
+<meta property="og:description" content="클로드로 어디까지 만들 수 있을까? 직접 만든 무료 앱을 하나씩 공개합니다.">
+<meta property="og:image" content="https://issuuta.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="img/pretendard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <img class="left" loading="lazy" src="img/bench-left.webp" alt="" width="400" height="1400">
+  <img class="right" loading="lazy" src="img/bench-right.webp" alt="" width="770" height="1440">
+  <img class="coil" src="img/bench-coil.webp" alt="" width="300" height="560">
+  <img class="keys" src="img/bench-keys.webp" alt="" width="530" height="340">
+  <div class="mid">
+    <h1><img src="img/title.webp" alt="이슈타 실험실. 클로드로 어디까지 만들 수 있을까?" width="1020" height="345"></h1>
+    <img class="maker" src="img/maker.webp" alt="이슈타 실험실 주인과 주황색 캐릭터" width="465" height="390">
+    <p class="lead">직접 만든 앱을 하나씩 공개합니다. 모두 무료이고, PC에서 쓰는 앱입니다.</p>
+    <p class="pc">PC 주소창에 <b>issuuta.github.io</b>를 입력하시면 바로 받으실 수 있습니다.</p>
+  </div>
+</header>
+<main id="apps"><noscript><p class="empty">앱은 <a href="https://github.com/issuuta">이슈타 깃허브</a>에서 받으실 수 있습니다.</p></noscript></main>
+<section class="next" id="next" hidden>
+  <img src="img/next.webp" alt="" width="1280" height="760" loading="lazy">
+  <div><h2 id="nextName">다음 앱</h2><p id="nextWhen"></p></div>
+</section>
+<footer>
+  <nav aria-label="이슈타 채널">
+    <a href="https://www.youtube.com/@issuuta">유튜브</a>
+    <a href="https://www.instagram.com/issuuta/">인스타그램</a>
+    <a href="https://github.com/issuuta">깃허브</a>
+  </nav>
+  <p>개인이 만든 앱이며 베링거, 마이다스, 큐랩, 앤트로픽과는 관련이 없습니다.</p>
+</footer>
+<div class="toast" role="status" id="toast"></div>
+<script src="apps.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
