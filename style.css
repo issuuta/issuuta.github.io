@@ -41,6 +41,32 @@ h2{margin:0;font-weight:900;font-size:clamp(38px,10.4vw,46px);line-height:1.12;l
 .btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn:active{transform:skewX(-9deg) translateY(2px)}
+.was{font-size:16px;margin-top:12px;color:var(--soft)}
+h3{margin:0;font-weight:800;font-size:17px}
+
+/* 앱 바로 가기: 영상에서 본 앱을 바로 찾게 */
+.jump{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 4px 20px}
+.jump a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;border:2px solid var(--ink);border-left:14px solid var(--tone);background:var(--paper);text-decoration:none;font-weight:800;letter-spacing:-.02em;transform:skewX(-9deg)}
+.jump a span{transform:skewX(9deg)}
+.jump a:hover{background:var(--ink);color:#fff}
+
+/* 쇼츠 목록 */
+.vids{margin-top:26px}
+.vids ul{list-style:none;margin:6px 0 0;padding:0}
+.vids li+li{border-top:1px solid var(--line)}
+.vids a{display:flex;align-items:center;gap:13px;min-height:48px;padding:8px 0;font-weight:700;line-height:1.4;text-decoration:none}
+.vids a::before{content:"";flex:none;width:28px;height:28px;background:var(--tone);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,34% 24%,34% 76%,78% 50%,34% 24%);transform:skewX(-9deg)}
+.vids a:hover span{text-decoration:underline;text-underline-offset:4px}
+.vids li p{color:var(--soft);font-size:15px;line-height:1.5;margin:-4px 0 10px 41px}
+
+/* 카드 안의 테스트 부탁 */
+.ask{margin-top:26px;padding:20px 20px 6px;background:#F1F2F7;scroll-margin-top:12px}
+.ask p{font-size:16px;margin-top:6px}
+.ask details{margin-top:12px}
+.ask ol{margin:0;padding:0 0 4px 21px;font-size:16px}
+.ask li{margin-bottom:7px}
+.ask .askv{border-top:1px solid var(--line);margin:0}
+.askv a{display:flex;align-items:center;min-height:52px;font-weight:700;text-underline-offset:4px}
 .phone,.desk{display:contents}
 .is-phone .desk,.is-desk .phone{display:none}
 .nb{white-space:nowrap}
@@ -80,13 +106,16 @@ footer p{font-size:15px;margin-top:14px}
   .maker{grid-column:2;grid-row:1}
   .mid{position:static}.mid>*{position:relative;z-index:1}
   .lead{position:absolute!important;left:0;right:0;bottom:0;height:64px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:20px}
+  .jump{position:absolute!important;left:50%;bottom:78px;transform:translateX(-50%);display:flex;margin:0;gap:12px}
+  .jump a{min-width:132px;padding:0 18px;white-space:nowrap}
   .is-phone .pc{grid-column:1/-1;padding-left:12px;font-size:16px}
   .app{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;margin-bottom:24px}
-  .app:nth-child(even) .pic,.app.flip .pic{order:2}
+  .app.flip .pic{order:2}
   .txt{padding:24px 48px 40px 24px;margin:0;max-width:600px}
   .app.flip .txt{margin-left:auto;padding:24px 24px 40px 48px}
   h2{font-size:clamp(50px,4.6vw,68px)}
   .what{font-size:22px;margin-top:20px}
+  .was{margin-top:16px}
   .next{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;padding-bottom:40px}
   .next div{margin:0;padding:0 48px 0 24px}
   .next p{font-size:22px}

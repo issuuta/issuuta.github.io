@@ -8,30 +8,38 @@
   document.documentElement.classList.add(phone ? 'is-phone' : 'is-desk');
 
   const btn = (cls, href, label, extra = '') => `<a class="btn ${cls}" href="${esc(href)}" ${extra}><span>${label}</span></a>`;
+  const short = id => 'https://www.youtube.com/shorts/' + id;
+  const videos = l => !l.length ? '' : `<div class="vids"><h3>쇼츠로 보기</h3><ul>${l.map(([id, t, more]) =>
+    `<li><a href="${esc(short(id))}"><span>${esc(t)}</span></a>${more ? `<p>${esc(more)}</p>` : ''}</li>`).join('')}</ul></div>`;
+  const ask = k => `<section class="ask" id="${k.id}">
+      <h3>${esc(k.title)}</h3><p>${esc(k.text)}</p>
+      <details><summary>테스트 순서</summary><ol>${k.steps.map(n => `<li>${esc(n)}</li>`).join('')}</ol></details>
+      <p class="askv"><a href="${esc(short(k.video[0]))}">${esc(k.video[1])}</a></p>
+    </section>`;
   function card(a, i, list) {
-    const win = btn(mac ? '' : 'main', file(a, 'win'), '윈도우용 받기', `data-app="${a.id}" data-os="win"`);
-    const mc = btn(mac ? 'main' : '', file(a, 'mac'), '맥용 베타 받기', `data-app="${a.id}" data-os="mac"`);
-    // 케이블이 오른쪽 화면 끝으로 나가는 그림은 오른쪽에 둡니다.
-    const flip = ['gopause', 'mixer'].includes(a.id) || (list.length - 1 - i) % 2 === 0;
-    return `<article class="app${flip ? ' flip' : ''}" id="${a.id}">
+    const win = btn(mac && a.mac ? '' : 'main', file(a, 'win'), '윈도우용 받기', `data-app="${a.id}" data-os="win"`);
+    const mc = a.mac ? btn(mac ? 'main' : '', file(a, 'mac'), '맥용 베타 받기', `data-app="${a.id}" data-os="mac"`) : '';
+    return `<article class="app${a.side === 'right' ? ' flip' : ''}" id="${a.id}" style="--tone:${a.tone}">
       <div class="pic"><img src="${a.img}" alt="" width="1280" height="${a.h}"${i ? ' loading="lazy"' : ''}></div>
       <div class="txt">
         ${i === 0 && list.length > 1 ? '<p class="new"><span>새로 나왔습니다</span></p>' : ''}
         <h2>${esc(a.name)}</h2>
+        ${a.was ? `<p class="was">${esc(a.was)}</p>` : ''}
         <p class="what">${esc(a.what)}</p>
         <p class="need">필요한 것: ${esc(a.need).replace('M-VAVE SMC-Mixer', '<span class="nb">M-VAVE</span> <span class="nb">SMC-Mixer</span>')}</p>
         <p class="warn">${esc(a.warn)}</p>
         <div class="go">
           <div class="phone"><button class="btn main" type="button" data-send="${a.id}"><span>PC로 주소 보내기</span></button></div>
           <div class="desk">${mac ? mc + win : win + mc}</div>
-          ${btn('', 'https://www.youtube.com/shorts/' + a.short, '쇼츠 보기')}
         </div>
+        ${videos(a.videos)}
         <details>
-          <summary>${a.screen ? '앱 화면과 알아 둘 점' : '테스트 순서'}</summary>
-          ${a.screen ? `<img src="${a.screen}" alt="${esc(a.screenAlt)}" width="1200" height="752" loading="lazy">` : ''}
+          <summary>앱 화면과 알아 둘 점</summary>
+          <img src="${a.screen}" alt="${esc(a.screenAlt)}" width="1200" height="${a.sh}" loading="lazy">
           <ul>${a.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
           <p>처음 열 때 경고가 뜹니다. 여는 방법은 <a href="${GH + a.repo}">깃허브 설명서</a>에 그림으로 있습니다.</p>
         </details>
+        ${a.ask ? ask(a.ask) : ''}
       </div>
     </article>`;
   }
@@ -39,9 +47,10 @@
   let timer;
   function render(now = Date.now()) {
     const t = a => Date.parse(a.open);
-    const all = [...window.APPS].sort((a, b) => t(a) - t(b));
-    const open = all.filter(a => t(a) <= now).reverse(), next = all.find(a => t(a) > now);
+    const open = window.APPS.filter(a => t(a) <= now), next = window.APPS.filter(a => t(a) > now).sort((a, b) => t(a) - t(b))[0];
     $('apps').innerHTML = open.map(card).join('');
+    $('jump').innerHTML = open.map(a => `<a href="#${a.id}" style="--tone:${a.tone}"><span>${esc(a.name)}</span></a>`).join('');
+    $('jump').hidden = open.length < 2;
     $('next').hidden = !next;
     if (next) {
       $('nextName').textContent = open.length ? '다음 앱' : '첫 번째 앱';
@@ -51,7 +60,7 @@
       if (t(next) - now < 864e5) timer = setTimeout(() => render(), t(next) - now + 500);
     }
     if (!phone) [...new Set(open.map(a => a.repo))].forEach(latest);
-    const target = open.some(a => '#' + a.id === location.hash) && document.querySelector(location.hash);
+    const target = open.some(a => '#' + a.id === location.hash || (a.ask && '#' + a.ask.id === location.hash)) && document.querySelector(location.hash);
     if (target) target.scrollIntoView();
   }
 
@@ -60,7 +69,7 @@
   async function latest(repo) {
     try {
       const r = await (seen[repo] ||= fetch(`https://api.github.com/repos/issuuta/${repo}/releases/latest`).then(x => x.ok ? x.json() : Promise.reject()));
-      for (const a of window.APPS.filter(x => x.repo === repo)) for (const os of ['win', 'mac']) {
+      for (const a of window.APPS.filter(x => x.repo === repo)) for (const os of ['win', 'mac']) if (a[os]) {
         const re = new RegExp('^' + a[os].replace(/\.(?!\d)/g, '\\.').replace(/v\d[\d.]*\d/, 'v[\\d.]*\\d') + '$');
         const hit = r.assets.find(x => re.test(x.name)), el = document.querySelector(`[data-app="${a.id}"][data-os="${os}"]`);
         if (hit && el && hit.browser_download_url.startsWith(GH)) el.href = hit.browser_download_url;
