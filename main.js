@@ -9,12 +9,11 @@
 
   const btn = (cls, href, label, extra = '') => `<a class="btn ${cls}" href="${esc(href)}" ${extra}><span>${label}</span></a>`;
   const short = id => 'https://www.youtube.com/shorts/' + id;
-  const videos = l => !l.length ? '' : `<div class="vids"><h3>쇼츠로 보기</h3><ul>${l.map(([id, t, more]) =>
-    `<li><a href="${esc(short(id))}"><span>${esc(t)}</span></a>${more ? `<p>${esc(more)}</p>` : ''}</li>`).join('')}</ul></div>`;
+  const videos = l => !l.length ? '' : `<div class="vids"><h3>소식과 쇼츠</h3><ul>${l.map(([id, kind, t, more]) =>
+    `<li><a href="${esc(short(id))}"><b><i>${esc(kind)}</i></b><span>${esc(t)}</span></a>${more ? `<p>${esc(more)}</p>` : ''}</li>`).join('')}</ul></div>`;
   const ask = k => `<section class="ask" id="${k.id}">
       <h3>${esc(k.title)}</h3><p>${esc(k.text)}</p>
       <details><summary>테스트 순서</summary><ol>${k.steps.map(n => `<li>${esc(n)}</li>`).join('')}</ol></details>
-      <p class="askv"><a href="${esc(short(k.video[0]))}">${esc(k.video[1])}</a></p>
     </section>`;
   function card(a, i, list) {
     const win = btn(mac && a.mac ? '' : 'main', file(a, 'win'), '윈도우용 받기', `data-app="${a.id}" data-os="win"`);
@@ -23,9 +22,10 @@
       <div class="pic"><img src="${a.img}" alt="" width="1280" height="${a.h}"${i ? ' loading="lazy"' : ''}></div>
       <div class="txt">
         ${i === 0 && list.length > 1 ? '<p class="new"><span>새로 나왔습니다</span></p>' : ''}
-        <h2>${esc(a.name)}</h2>
+        <div class="head"><img class="logo" src="${a.logo}" alt="${esc(a.name)} 로고" width="192" height="192"><h2>${esc(a.name)}</h2></div>
         ${a.was ? `<p class="was">${esc(a.was)}</p>` : ''}
         <p class="what">${esc(a.what)}</p>
+        <p class="ver">지금 받는 버전 <b data-ver="${a.id}">${esc(a.tag.slice(1))}</b></p>
         <p class="need">필요한 것: ${esc(a.need).replace('M-VAVE SMC-Mixer', '<span class="nb">M-VAVE</span> <span class="nb">SMC-Mixer</span>')}</p>
         <p class="warn">${esc(a.warn)}</p>
         <div class="go">
@@ -49,7 +49,7 @@
     const t = a => Date.parse(a.open);
     const open = window.APPS.filter(a => t(a) <= now), next = window.APPS.filter(a => t(a) > now).sort((a, b) => t(a) - t(b))[0];
     $('apps').innerHTML = open.map(card).join('');
-    $('jump').innerHTML = open.map(a => `<a href="#${a.id}" style="--tone:${a.tone}"><span>${esc(a.name)}</span></a>`).join('');
+    $('jump').innerHTML = open.map(a => `<a href="#${a.id}" style="--tone:${a.tone}"><img src="${a.logo}" alt="" width="192" height="192"><span>${esc(a.name)}</span></a>`).join('');
     $('jump').hidden = open.length < 2;
     $('next').hidden = !next;
     if (next) {
@@ -72,7 +72,10 @@
       for (const a of window.APPS.filter(x => x.repo === repo)) for (const os of ['win', 'mac']) if (a[os]) {
         const re = new RegExp('^' + a[os].replace(/\.(?!\d)/g, '\\.').replace(/v\d[\d.]*\d/, 'v[\\d.]*\\d') + '$');
         const hit = r.assets.find(x => re.test(x.name)), el = document.querySelector(`[data-app="${a.id}"][data-os="${os}"]`);
-        if (hit && el && hit.browser_download_url.startsWith(GH)) el.href = hit.browser_download_url;
+        if (hit && el && hit.browser_download_url.startsWith(GH)) {
+          el.href = hit.browser_download_url;
+          if (os === 'win') document.querySelector(`[data-ver="${a.id}"]`).textContent = hit.name.match(/v(\d[\d.]*\d)/)[1];
+        }
       }
     } catch { /* 적힌 버전 유지 */ }
   }

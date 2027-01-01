@@ -2,19 +2,21 @@
 // 적힌 순서가 화면 순서입니다. 새로 나온 앱을 맨 위에 적습니다.
 // open: 카드가 보이기 시작하는 시각(한국 시간). 그 전에는 화면에 나오지 않지만, 이 파일을 열면 글은 보입니다.
 // win, mac: 받을 파일 이름. 맥용이 없으면 mac을 적지 않습니다. 새 버전이 나오면 화면이 깃허브에서 최신 파일을 찾아 바꿔 겁니다. 못 찾으면 여기 적힌 버전을 받습니다.
-// videos: 공개된 쇼츠만 적습니다. [유튜브 번호, 제목, 덧붙일 말(없어도 됨)]
+// logo: 앱 아이콘. ver: 지금 받는 버전(새 버전이 나오면 화면이 스스로 바꿉니다).
+// videos: 공개된 쇼츠만, 새것부터 적습니다. [유튜브 번호, 번호표의 종류와 번호, 제목, 덧붙일 말(없어도 됨)]
+// 종류는 신규런칭, 기능추가, 업데이트, 활용입니다. 제목은 앱 소개를 되풀이하지 않고 그 영상에서 새로운 것만 적습니다.
 // tone: 앱별 색. side: 그림을 놓는 쪽(넓은 화면).
 window.APPS = [
   {
-    id: 'goreplay', name: 'GoReplay', open: '2026-12-30T10:49:00+09:00', tone: '#8B6CF0', side: 'left',
+    id: 'goreplay', name: 'GoReplay', logo: 'img/logo-goreplay.webp', open: '2026-12-30T10:49:00+09:00', tone: '#8B6CF0', side: 'left',
     repo: 'goreplay', tag: 'v1.4.0', win: 'GoReplay-Setup-v1.4.0.exe',
     img: 'img/app-goreplay.webp', h: 900, screen: 'img/screen-goreplay.webp', sh: 750, screenAlt: 'GoReplay 화면. 위는 발표 화면, 아래는 지나간 장면 목록과 라이브, 일시정지, 플레이 버튼',
     what: '발표 화면을 옆 PC에서 보다가 멈추고 되감아 보는 앱입니다.',
     need: '윈도우 10·11, 같은 와이파이나 랜에 연결된 PC 두 대',
     warn: '실제 윈도우 PC에서는 아직 시험하지 못했습니다. 맥용은 없습니다.',
     videos: [
-      ['ngt1gZ3ODAE', '비디오 판독처럼 되감아 봅니다'],
-      ['XSa4u652DHM', '노트북에 리플레이 버튼을 달았습니다']
+      ['XSa4u652DHM', '활용 #02', '노트북에 리플레이 버튼을 달았습니다'],
+      ['ngt1gZ3ODAE', '신규런칭 #01', '배구 비디오 판독처럼 되감습니다']
     ],
     notes: [
       '발표는 그대로 이어지고, 보는 PC에서만 멈추거나 되돌립니다.',
@@ -25,16 +27,17 @@ window.APPS = [
     ]
   },
   {
-    id: 'mixer', name: 'GoMix', open: '2026-12-29T13:00:00+09:00', tone: '#35B4EE', side: 'right',
+    id: 'mixer', name: 'GoMix', logo: 'img/logo-gomix.webp', open: '2026-12-29T13:00:00+09:00', tone: '#35B4EE', side: 'right',
     repo: 'smc-x18-bridge', tag: 'v2.0.0', win: 'ISSUUTA-MIXER-WIN-v2.0.0.zip', mac: 'ISSUUTA-MIXER-MAC-v2.0.0.zip',
     img: 'img/app-mixer.webp', h: 1060, screen: 'img/screen-mixer.webp', sh: 765, screenAlt: 'GoMix 화면. 왼쪽은 연결 설정, 오른쪽은 채널 페이더. 앱에는 옛 이름인 이슈타 믹서로 나옵니다',
-    was: '이슈타 믹서의 새 이름입니다. 지금 받으시는 2.0.0 파일과 앱 화면에는 옛 이름이 나옵니다.',
+    was: '이슈타 믹서의 새 이름입니다. 지금 받으시는 2.0.0 파일과 앱 화면에는 옛 이름과 옛 로고가 나옵니다.',
     what: '베링거 XR18을 3만 원대 컨트롤러의 진짜 페이더로 조작하는 앱입니다.',
     need: '윈도우 10·11, 맥(베타), 베링거 XR18이나 X18, M-VAVE SMC-Mixer',
     warn: '2.0.0 버전은 실제 장비로 다시 확인하기 전입니다. 맥용은 베타입니다.',
     videos: [
-      ['0nlu-Pt1-t4', 'XR18 볼륨을 진짜 페이더로 맞춥니다'],
-      ['aPEI7xAdj9I', '태블릿 대신 3만 원대 페이더를 씁니다']
+      ['ZnHD8pPxoo8', '업데이트 #03', 'X32와 MR18이 더해졌습니다', '2.0.0에 들어간 베타입니다. 실제 장비로는 확인하지 못했습니다.'],
+      ['aPEI7xAdj9I', '활용 #02', '태블릿 대신 손으로 만집니다'],
+      ['0nlu-Pt1-t4', '신규런칭 #01', 'XR18에 페이더 8개를 달았습니다']
     ],
     notes: [
       '페이더로 볼륨, 노브로 게인을 조절하고 버튼으로 뮤트합니다.',
@@ -44,24 +47,23 @@ window.APPS = [
     // 카드 안에 붙는 부탁 한 묶음. id는 예전에 나간 주소(#x32)가 계속 열리게 그대로 둡니다.
     ask: {
       id: 'x32', title: 'X32·MR18을 쓰시는 분을 찾습니다',
-      text: '저에게는 두 장비가 없어 가짜 믹서로만 시험한 베타입니다. 되는지 저도 모릅니다.',
-      video: ['ZnHD8pPxoo8', '테스트 부탁 쇼츠'],
+      text: '저에게는 두 장비가 없어 가짜 믹서로만 시험했습니다. 되는지 알려 주시면 큰 도움이 됩니다.',
       steps: [
         '공연이나 예배가 없는 날, 지금 믹서 설정을 저장하고 스피커를 줄입니다.',
         '앱에서 연동 시작을 누르고 "연결됨"이 뜨는지 봅니다.',
         '페이더와 뮤트를 하나씩 움직여 같은 채널이 움직이는지 봅니다.',
-        '됐는지, 안 됐는지만 쇼츠 댓글로 알려 주시면 됩니다.'
+        '됐는지, 안 됐는지만 위의 업데이트 #03 쇼츠에 댓글로 알려 주시면 됩니다.'
       ]
     }
   },
   {
-    id: 'honey', name: '허니 컬러링', open: '2026-12-29T07:00:00+09:00', tone: '#FFC21A', side: 'left',
+    id: 'honey', name: '허니 컬러링', logo: 'img/logo-honey.webp', open: '2026-12-29T07:00:00+09:00', tone: '#FFC21A', side: 'left',
     repo: 'honey-coloring', tag: 'v2.7', win: 'HoneyColoring-WIN-v2.7.zip', mac: 'HoneyColoring-MAC-v2.7-beta.dmg',
     img: 'img/app-honey.webp', h: 920, screen: 'img/screen-honey.webp', sh: 752, screenAlt: '허니 컬러링 화면. 색칠 도안 카드와 종이 미리보기, 프린트하기 버튼',
     what: '아이가 그림을 고르면 A4에 꽉 차게 뽑아 주는 색칠 도안 앱입니다.',
     need: '윈도우 10·11, 맥(베타), 프린터',
     warn: '맥용은 베타입니다. 실제 프린터와 구글 검색은 아직 시험하지 못했습니다.',
-    videos: [['Qj8epHL5-GY', '색칠 도안을 찾아서 바로 인쇄합니다']],
+    videos: [['Qj8epHL5-GY', '신규런칭 #01', '겨울방학 색칠공부를 준비합니다']],
     notes: [
       '"공룡"처럼 낱말을 넣으면 구글에서 색칠 도안을 더 찾아 줍니다.',
       '찾은 그림의 권리는 만든 사람에게 있습니다. 집에서 개인용으로만 써 주시기 바랍니다.',
@@ -69,16 +71,16 @@ window.APPS = [
     ]
   },
   {
-    id: 'gopause', name: '고퍼즈', open: '2026-12-29T00:53:00+09:00', tone: '#22B866', side: 'right',
+    id: 'gopause', name: '고퍼즈', logo: 'img/logo-gopause.webp', open: '2026-12-29T00:53:00+09:00', tone: '#22B866', side: 'right',
     repo: 'gopause', tag: 'v1.23.0', win: 'GoPause-WIN-v1.23.0.zip', mac: 'GoPause-MAC-v1.23.0.dmg',
     img: 'img/app-gopause.webp', h: 860, screen: 'img/screen-gopause.webp', sh: 752, screenAlt: '고퍼즈 공연 화면. 순서대로 놓인 곡 목록과 GO, PAUSE, STOP 버튼',
     what: '공연 때 GO 버튼 하나로 음악을 순서대로 트는 앱입니다.',
     need: '윈도우 10·11, 맥(베타)',
     warn: '맥용은 베타입니다. 실제 맥과 스피커로는 아직 시험하지 못했습니다.',
     videos: [
-      ['LgUb8t4E_lo', '맥에는 QLab, 윈도우에는 고퍼즈입니다'],
-      ['CGGx2MazKp4', '클로드에게 시켜서 만들었습니다'],
-      ['diRNo5Kw_xA', 'MR 볼륨을 앱이 맞춥니다', '준비 중인 1.27.0부터 들어갑니다. 지금 받으시는 버전에는 아직 없습니다.']
+      ['diRNo5Kw_xA', '기능추가 #03', 'MR마다 다른 볼륨을 맞춥니다', '준비 중인 1.27.0부터 들어갑니다. 지금 받으시는 버전에는 아직 없습니다.'],
+      ['CGGx2MazKp4', '활용 #02', '클로드에게 시켜서 만들었습니다'],
+      ['LgUb8t4E_lo', '신규런칭 #01', '맥에는 QLab, 윈도우에는 고퍼즈입니다']
     ],
     notes: [
       '곡, 페이드, 메모를 순서대로 놓고 GO로 하나씩 넘깁니다.',
